@@ -4,6 +4,26 @@ A single command that installs the 42 Claude Code add-ons (plugins, skills, MCP 
 
 ## Install
 
+### Windows (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/virajsade-blip/claude-42-setup/main/install-claude-42.ps1 | iex
+```
+
+Preview first, or pick groups, by setting options in the same window before running it:
+
+```powershell
+$env:C42_DRYRUN = "1"; irm https://raw.githubusercontent.com/virajsade-blip/claude-42-setup/main/install-claude-42.ps1 | iex
+```
+
+```powershell
+$env:C42_ONLY = "build,design"; irm https://raw.githubusercontent.com/virajsade-blip/claude-42-setup/main/install-claude-42.ps1 | iex
+```
+
+API keys work the same way: `$env:PERPLEXITY_API_KEY = "..."` before running. Requires Windows 10/11 with winget (App Installer). On Windows, gstack goes in as a plugin; afterwards, run `/gstack:gstack-setup` inside Claude Code.
+
+### macOS / Linux
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/virajsade-blip/claude-42-setup/main/install-claude-42.sh | bash
 ```
@@ -28,7 +48,7 @@ curl -fsSL https://raw.githubusercontent.com/virajsade-blip/claude-42-setup/main
 
 ## Requirements
 
-- macOS with [Homebrew](https://brew.sh), or Linux with apt
+- Windows 10/11 with winget, macOS with [Homebrew](https://brew.sh), or Linux with apt
 - Claude Code is installed automatically if it's missing
 
 ## What gets installed
